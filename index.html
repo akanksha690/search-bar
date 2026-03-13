@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AJAX Search Suggestion</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- jQuery CDN -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+body{
+font-family: Arial;
+text-align:center;
+margin-top:50px;
+}
+
+#search{
+width:300px;
+padding:10px;
+font-size:16px;
+}
+
+#result{
+width:300px;
+margin:auto;
+border:1px solid #ccc;
+display:none;
+}
+
+#result div{
+padding:8px;
+cursor:pointer;
+border-bottom:1px solid #eee;
+}
+
+#result div:hover{
+background:#f2f2f2;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>AJAX Search Suggestion</h2>
+
+<input type="text" id="search" placeholder="Search name...">
+
+<div id="result"></div>
+
+<script>
+
+var data = ["Akanksha Auti","Jeevan Pawar","Rahul Sharma","Sneha Patil","Amit Joshi","Pooja Deshmukh"];
+
+$("#search").keyup(function(){
+
+var value = $(this).val().toLowerCase();
+var output="";
+
+if(value!=""){
+$("#result").show();
+
+$.each(data,function(i,item){
+
+if(item.toLowerCase().indexOf(value)!=-1){
+output+="<div>"+item+"</div>";
+}
+
+});
+
+$("#result").html(output);
+
+}
+else{
+$("#result").hide();
+}
+
+});
+
+$(document).on("click","#result div",function(){
+$("#search").val($(this).text());
+$("#result").hide();
+});
+
+</script>
+
+</body>
+</html>
